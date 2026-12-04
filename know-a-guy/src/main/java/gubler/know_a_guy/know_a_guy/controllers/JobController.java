@@ -1,13 +1,35 @@
 package gubler.know_a_guy.know_a_guy.controllers;
 
+import java.util.UUID;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import gubler.know_a_guy.know_a_guy.DTOs.api.ApiResponse;
+import gubler.know_a_guy.know_a_guy.DTOs.job.JobRequestRequest;
+import gubler.know_a_guy.know_a_guy.DTOs.job.JobResponse;
+import gubler.know_a_guy.know_a_guy.security.UserPrincipal;
+import gubler.know_a_guy.know_a_guy.services.JobService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/v1/job")
 @RequiredArgsConstructor
 public class JobController {
-    
+    private final JobService jobService;
+
+    // Create a job request
+    public ResponseEntity<ApiResponse<JobResponse>> requestJob(@AuthenticationPrincipal UserPrincipal currentUser, @RequestBody @Valid JobRequestRequest jobRequestRequest) {
+        UUID currentUserId = currentUser.getUserId();
+        JobResponse response = jobService.requestJob(jobRequestRequest, currentUserId);
+
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(ApiResponse.success("Job request sent", response));
+    }
 }

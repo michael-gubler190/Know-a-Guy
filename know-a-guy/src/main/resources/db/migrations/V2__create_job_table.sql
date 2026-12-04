@@ -13,7 +13,7 @@ CREATE TABLE job (
     job_id               uuid         PRIMARY KEY DEFAULT uuidv7(),
     client_id            uuid         NOT NULL REFERENCES "user" (user_id),
     professional_id      uuid         NOT NULL REFERENCES "user" (user_id),
-    trade                varchar      NOT NULL,
+    trade                varchar,
     street_address       varchar      NOT NULL,
     zip                  char(5)      NOT NULL,
     rate                 rate_type    NOT NULL,

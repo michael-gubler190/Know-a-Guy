@@ -36,7 +36,7 @@ public class JobEntity {
     @Column(name = "professional_id", nullable = false, updatable = false)
     private UUID professionalId;
 
-    @Column(name = "trade", nullable = false)
+    @Column(name = "trade", nullable = true)
     private String trade;
 
     @Column(name = "street_address", nullable = false)
