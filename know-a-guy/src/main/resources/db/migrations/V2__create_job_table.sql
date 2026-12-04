@@ -15,7 +15,7 @@ CREATE TABLE job (
     professional_id      uuid         NOT NULL REFERENCES "users" (user_id),
     trade                varchar,
     street_address       varchar      NOT NULL,
-    zip                  char(5)      NOT NULL,
+    zip                  varchar(5)      NOT NULL,
     rate                 rate_type    NOT NULL,
     agreed_amount        bigint,
     client_budget        bigint       NOT NULL,
@@ -26,7 +26,6 @@ CREATE TABLE job (
     created_at           timestamptz  NOT NULL DEFAULT now(),
     updated_at           timestamptz  NOT NULL DEFAULT now(),
 
-    CONSTRAINT job_zip_format       CHECK (zip ~ '^[0-9]{5}$'),
     CONSTRAINT job_amounts_positive CHECK (
         client_budget >= 0 AND (agreed_amount IS NULL OR agreed_amount >= 0)
     ),
