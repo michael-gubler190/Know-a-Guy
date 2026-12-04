@@ -11,8 +11,8 @@ CREATE TYPE job_status AS ENUM (
 
 CREATE TABLE job (
     job_id               uuid         PRIMARY KEY DEFAULT gen_random_uuid(),
-    client_id            uuid         NOT NULL REFERENCES "user" (user_id),
-    professional_id      uuid         NOT NULL REFERENCES "user" (user_id),
+    client_id            uuid         NOT NULL REFERENCES "users" (user_id),
+    professional_id      uuid         NOT NULL REFERENCES "users" (user_id),
     trade                varchar,
     street_address       varchar      NOT NULL,
     zip                  char(5)      NOT NULL,
