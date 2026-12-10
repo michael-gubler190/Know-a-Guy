@@ -3,13 +3,18 @@ import Navbar from '../../components/Global/Navbar'
 import "../../styles/profileScreen.css";
 import { useProfessional } from '../../hooks/user/useProfessional';
 import LoadingScreen from '../LoadingScreen';
-import { Avatar, Tab, Tabs } from '@mui/material';
-import { LocationOn } from '@mui/icons-material';
+import { Avatar, Button, Tab, Tabs } from '@mui/material';
+import { LocationOn, Send } from '@mui/icons-material';
 import { colorFromId } from '../../utils';
+import CustomModal from '../../components/Global/CustomModal';
+import { useState } from 'react';
+import SendRequestForm from '../../components/Professional-Detail/SendRequestForm';
 
 function ProfessionalDetailScreen() {
     const { professionalId } = useParams();
     const { data: professional, isPending, isError, error } = useProfessional(professionalId);
+
+    const [requestOpen, setRequestOpen] = useState(false);
     
     const fullName = `${professional?.firstName} ${professional?.lastName}`.trim();
     const location = [professional?.city, professional?.zip].filter(Boolean).join(", ") || "Not provided";
@@ -49,6 +54,17 @@ function ProfessionalDetailScreen() {
                                     {location}
                                 </li>
                             </ul>
+                        </div>
+
+                        <div className='profile__hero-actions'>
+                            <Button
+                                className="profile__edit"
+                                variant="contained"
+                                startIcon={<Send />}
+                                onClick={() => setRequestOpen(true)}
+                            >
+                                Request
+                            </Button>
                         </div>
 
                     </div>
@@ -119,6 +135,12 @@ function ProfessionalDetailScreen() {
         )}
 
 
+        <CustomModal
+            open={requestOpen}
+            onClose={() => setRequestOpen(false)}
+            children={<SendRequestForm professionalId={professionalId!} setModal={setRequestOpen}/>}
+            label={'request-form'}
+        />
     </div>
   )
 }

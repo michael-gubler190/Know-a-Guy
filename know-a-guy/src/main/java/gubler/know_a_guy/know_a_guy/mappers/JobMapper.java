@@ -36,6 +36,7 @@ public class JobMapper {
         jobEntity.setStreetAddress(jobRequestRequest.getStreetAddress());
         jobEntity.setZip(jobRequestRequest.getZip());
         jobEntity.setClientBudget(jobRequestRequest.getClientBudget());
+        jobEntity.setRate(jobRequestRequest.getRate());
         jobEntity.setDescription(jobRequestRequest.getDescription());
         jobEntity.setUrgency(jobRequestRequest.getUrgency());
 

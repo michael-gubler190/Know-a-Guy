@@ -5,6 +5,7 @@ import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,6 +25,7 @@ public class JobController {
     private final JobService jobService;
 
     // Create a job request
+    @PostMapping
     public ResponseEntity<ApiResponse<JobResponse>> requestJob(@AuthenticationPrincipal UserPrincipal currentUser, @RequestBody @Valid JobRequestRequest jobRequestRequest) {
         UUID currentUserId = currentUser.getUserId();
         JobResponse response = jobService.requestJob(jobRequestRequest, currentUserId);
