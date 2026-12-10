@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import gubler.know_a_guy.know_a_guy.DTOs.api.ApiResponse;
 import gubler.know_a_guy.know_a_guy.DTOs.job.JobRequestRequest;
 import gubler.know_a_guy.know_a_guy.DTOs.job.JobResponse;
+import gubler.know_a_guy.know_a_guy.enums.jobs.JobStatus;
 import gubler.know_a_guy.know_a_guy.security.UserPrincipal;
 import gubler.know_a_guy.know_a_guy.services.JobService;
 import jakarta.validation.Valid;
@@ -55,5 +58,27 @@ public class JobController {
         return ResponseEntity
             .status(HttpStatus.OK)
             .body(ApiResponse.success("Jobs retrieved", response));
+    }
+
+
+    // Endpoint for professional to accept a job
+    @PatchMapping("/{jobId}/accept")
+    public ResponseEntity<ApiResponse<JobResponse>> acceptJob(@AuthenticationPrincipal UserPrincipal currentUser, @PathVariable UUID jobId) {
+        JobResponse response = jobService.respondToJob(jobId, currentUser.getUserId(), JobStatus.accepted);
+
+        return ResponseEntity
+            .status(HttpStatus.OK)
+            .body(ApiResponse.success("Job accepted", response));
+    }
+
+
+    // Endpoint for professional to reject a job
+    @PatchMapping("/{jobId}/reject")
+    public ResponseEntity<ApiResponse<JobResponse>> rejectJob(@AuthenticationPrincipal UserPrincipal currentUser, @PathVariable UUID jobId) {
+        JobResponse response = jobService.respondToJob(jobId, currentUser.getUserId(), JobStatus.rejected);
+
+        return ResponseEntity
+            .status(HttpStatus.OK)
+            .body(ApiResponse.success("Job rejected", response));
     }
 }

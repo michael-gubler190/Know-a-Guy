@@ -3,7 +3,9 @@ package gubler.know_a_guy.know_a_guy.services;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import gubler.know_a_guy.know_a_guy.DTOs.job.JobRequestRequest;
 import gubler.know_a_guy.know_a_guy.DTOs.job.JobResponse;
@@ -49,5 +51,21 @@ public class JobService {
             .stream()
             .map(jobMapper::toResponse)
             .toList();
+    }
+
+
+    // Accept or reject a job requested of the professional
+    public JobResponse respondToJob(UUID jobId, UUID userId, JobStatus newStatus) {
+        JobEntity job = jobRepository.findById(jobId)
+            .filter(found -> found.getProfessionalId().equals(userId))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Job not found"));
+
+        if (job.getStatus() != JobStatus.requested) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This job has already been responded to");
+        }
+
+        job.setStatus(newStatus);
+
+        return jobMapper.toResponse(jobRepository.save(job));
     }
 }
