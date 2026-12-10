@@ -26,6 +26,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: "Find Pros", to: "/home" },
+  { label: "My Jobs", to: "/my-jobs" }
 ];
 
 function getGreeting(): string {
