@@ -1,10 +1,12 @@
 package gubler.know_a_guy.know_a_guy.controllers;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,5 +35,25 @@ public class JobController {
         return ResponseEntity
             .status(HttpStatus.CREATED)
             .body(ApiResponse.success("Job request sent", response));
+    }
+
+
+    @GetMapping("/client/all")
+    public ResponseEntity<ApiResponse<List<JobResponse>>> getClientJobs(@AuthenticationPrincipal UserPrincipal currentUser) {
+        List<JobResponse> response = jobService.getClientJobs(currentUser.getUserId());
+
+        return ResponseEntity
+            .status(HttpStatus.OK)
+            .body(ApiResponse.success("Jobs retrieved", response));
+    }
+
+    
+    @GetMapping("/professional/all")
+    public ResponseEntity<ApiResponse<List<JobResponse>>> getProfessionalJobs(@AuthenticationPrincipal UserPrincipal currentUser) {
+        List<JobResponse> response = jobService.getProfessionalJobs(currentUser.getUserId());
+
+        return ResponseEntity
+            .status(HttpStatus.OK)
+            .body(ApiResponse.success("Jobs retrieved", response));
     }
 }

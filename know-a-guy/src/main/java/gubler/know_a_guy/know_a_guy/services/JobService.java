@@ -1,5 +1,6 @@
 package gubler.know_a_guy.know_a_guy.services;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -28,5 +29,25 @@ public class JobService {
         JobEntity result = jobRepository.save(jobEntity);
 
         return jobMapper.toResponse(result);
+    }
+
+
+    // Get jobs the user has requested
+    public List<JobResponse> getClientJobs(UUID userId) {
+        return jobRepository
+            .findByClientIdOrderByCreatedAtDesc(userId)
+            .stream()
+            .map(jobMapper::toResponse)
+            .toList();
+    }
+
+    
+    // Get jobs requested of the professional
+    public List<JobResponse> getProfessionalJobs(UUID userId) {
+        return jobRepository
+            .findByProfessionalIdOrderByCreatedAtDesc(userId)
+            .stream()
+            .map(jobMapper::toResponse)
+            .toList();
     }
 }
