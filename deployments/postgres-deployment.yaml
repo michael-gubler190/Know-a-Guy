@@ -42,4 +42,5 @@ spec:
               memory: 512Mi
       volumes:
         - name: pgdata
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: postgres-pvc
