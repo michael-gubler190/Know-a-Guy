@@ -65,6 +65,7 @@ public class JobService {
         }
 
         job.setStatus(newStatus);
+        job.setAgreedAmount(job.getClientBudget());
 
         return jobMapper.toResponse(jobRepository.save(job));
     }

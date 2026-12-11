@@ -135,7 +135,7 @@ function JobsScreen() {
             ) : visibleJobs.length > 0 ? (
                 <Box sx={{ display: "grid", gap: 2 }}>
                 {visibleJobs.map((job) => (
-                    <JobCard key={job.jobId} job={job} />
+                    <JobCard key={job.jobId} job={job} canRespond={view === "professional"} />
                 ))}
                 </Box>
             ) : (

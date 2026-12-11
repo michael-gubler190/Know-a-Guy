@@ -23,6 +23,7 @@ export function colorFromId(id: string): string {
 export const STATUS_OPTIONS = [
   { value: "requested", label: "Requested", color: "warning" },
   { value: "accepted", label: "Accepted", color: "primary" },
+  { value: "rejected", label: "Rejected", color: "error" },
   { value: "completed", label: "Completed", color: "success" },
   { value: "cancelled", label: "Cancelled", color: "default" },
 ] as const

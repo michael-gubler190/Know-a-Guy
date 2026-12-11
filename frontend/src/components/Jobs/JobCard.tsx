@@ -1,8 +1,11 @@
-import { Box, Chip, Paper, Typography } from "@mui/material"
+import { Alert, Box, Button, Chip, Paper, Typography } from "@mui/material"
 import type { JobResponse } from "../../models/jobs/JobResponse"
 import { formatMoney, STATUS_OPTIONS, URGENCY_LABELS } from "../../utils"
+import { useRespondToJob } from "../../hooks/job/useRespondToJob"
 
-export default function JobCard({ job }: { job: JobResponse }) {
+export default function JobCard({ job, canRespond }: { job: JobResponse, canRespond: boolean }) {
+  const { mutate: respond, isPending, isError, error } = useRespondToJob()
+
   const status = STATUS_OPTIONS.find((option) => option.value === job.status)
 
   return (
@@ -37,6 +40,32 @@ export default function JobCard({ job }: { job: JobResponse }) {
         <Box sx={{ mt: 2, p: 1.5, bgcolor: "action.hover", borderRadius: 1 }}>
           <Typography variant="body2">Pro's comment: {job.professionalComment}</Typography>
         </Box>
+      )}
+
+      {canRespond && job.status === "requested" && (
+        <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1, mt: 2 }}>
+          <Button
+            variant="outlined"
+            color="error"
+            disabled={isPending}
+            onClick={() => respond({ jobId: job.jobId, action: "reject" })}
+          >
+            Reject
+          </Button>
+          <Button
+            variant="contained"
+            disabled={isPending}
+            onClick={() => respond({ jobId: job.jobId, action: "accept" })}
+          >
+            Accept
+          </Button>
+        </Box>
+      )}
+
+      {isError && (
+        <Alert severity="error" sx={{ mt: 2 }}>
+          {error.message ?? "Couldn't update this job. Please try again."}
+        </Alert>
       )}
     </Paper>
   )
