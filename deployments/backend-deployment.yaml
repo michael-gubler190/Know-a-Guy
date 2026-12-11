@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: mg1019984/know-a-guy-backend:v1
+          image: mg1019984/know-a-guy-backend:latest
           ports:
             - containerPort: 8080
           envFrom:

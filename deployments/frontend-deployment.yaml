@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: mg1019984/know-a-guy-frontend:v2
+          image: mg1019984/know-a-guy-frontend:latest
           ports:
             - containerPort: 80
           volumeMounts:
